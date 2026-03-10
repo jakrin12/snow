@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Snow Night Love</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#020b1f,#041c3a,#0a3b5e);
+color:white;
+}
+
+/* moon */
+
+.moon{
+position:fixed;
+top:60px;
+right:80px;
+width:130px;
+height:130px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 80px rgba(255,255,255,0.9);
+}
+
+/* aurora */
+
+.aurora{
+position:fixed;
+top:-100px;
+left:0;
+width:200%;
+height:60%;
+background:linear-gradient(90deg,#00ffe7,#00aaff,#7a7cff,#00ffe7);
+opacity:0.25;
+filter:blur(100px);
+animation:auroraMove 15s linear infinite;
+}
+
+@keyframes auroraMove{
+0%{transform:translateX(-25%)}
+50%{transform:translateX(25%)}
+100%{transform:translateX(-25%)}
+}
+
+/* stars */
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+/* shooting star */
+
+.shooting{
+position:fixed;
+width:2px;
+height:100px;
+background:linear-gradient(white,transparent);
+transform:rotate(-45deg);
+animation:shoot 1s linear;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0) rotate(-45deg);opacity:1}
+100%{transform:translate(600px,300px) rotate(-45deg);opacity:0}
+}
+
+/* snow layers */
+
+.snow{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.snow span{
+position:absolute;
+top:-10px;
+}
+
+.layer1 span{animation:snow 14s linear infinite;}
+.layer2 span{animation:snow 9s linear infinite;}
+.layer3 span{animation:snow 5s linear infinite;}
+
+@keyframes snow{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(110vh)}
+}
+
+/* glass message */
+
+.box{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:600px;
+max-width:90%;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(25px);
+
+border-radius:30px;
+padding:50px;
+
+border:1px solid rgba(255,255,255,0.4);
+
+text-align:center;
+
+box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+
+.title{
+font-size:36px;
+margin-bottom:20px;
+text-shadow:0 0 15px white;
+}
+
+.text{
+font-size:20px;
+line-height:1.8;
+color:#e8f8ff;
+}
+
+/* snowman */
+
+.snowman{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:110px;
+animation:bounce 3s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateX(-50%) translateY(0)}
+50%{transform:translateX(-50%) translateY(-12px)}
+100%{transform:translateX(-50%) translateY(0)}
+}
+
+/* heart */
+
+.heart{
+position:fixed;
+font-size:22px;
+color:#9fe7ff;
+animation:heartUp 3s linear forwards;
+}
+
+@keyframes heartUp{
+0%{opacity:1; transform:translateY(0)}
+100%{opacity:0; transform:translateY(-220px)}
+}
+
+/* back */
+
+.back{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back" onclick="history.back()">⬅ กลับ</button>
+
+<div class="aurora"></div>
+<div class="moon"></div>
+
+<div class="snow layer1" id="snow1"></div>
+<div class="snow layer2" id="snow2"></div>
+<div class="snow layer3" id="snow3"></div>
+
+<div class="box">
+
+<div class="title">💌 ถึงเธอ</div>
+
+<div class="text">
+
+ถ้าวันไหนโลกทำให้เธอเหนื่อย
+ขอให้รู้ไว้อย่างหนึ่ง
+
+ยังมีฉันคนนี้
+ที่พร้อมจะอยู่ข้างเธอเสมอ
+
+ไม่ว่าเธอจะเหนื่อย
+จะท้อ
+หรือจะร้องไห้
+
+เธอไม่ต้องเก่งตลอดเวลาก็ได้
+
+แค่เป็นเธอ
+ก็มีค่ามากพอแล้ว 💙 ❄️💙
+
+</div>
+
+</div>
+
+<div class="snowman">⛄</div>
+
+<script>
+
+/* stars */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*70+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* snow */
+
+function createSnow(id,count,size){
+
+let snow=document.getElementById(id);
+
+for(let i=0;i<count;i++){
+
+let s=document.createElement("span");
+
+s.innerHTML="❄";
+
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(size+Math.random()*size)+"px";
+s.style.animationDuration=(5+Math.random()*10)+"s";
+
+snow.appendChild(s);
+
+}
+
+}
+
+createSnow("snow1",40,8);
+createSnow("snow2",60,14);
+createSnow("snow3",80,20);
+
+/* shooting star */
+
+setInterval(()=>{
+
+let star=document.createElement("div");
+
+star.className="shooting";
+
+star.style.left=Math.random()*80+"vw";
+star.style.top=Math.random()*40+"vh";
+
+document.body.appendChild(star);
+
+setTimeout(()=>star.remove(),1000);
+
+},5000);
+
+/* hearts from snowman */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💙";
+
+heart.style.left="50%";
+heart.style.bottom="120px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),3000);
+
+},2000);
+
+</script>
+
+</body>
+</html>
+

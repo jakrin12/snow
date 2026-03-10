@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Snowman Love</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(180deg,#7fd3ff,#c8f0ff,#ffffff);
+color:white;
+}
+
+/* stars */
+
+.star{
+position:fixed;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0.3}
+50%{opacity:1}
+100%{opacity:0.3}
+}
+
+/* snow */
+
+.snow{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.snow span{
+position:absolute;
+top:-10px;
+animation:snow linear infinite;
+}
+
+@keyframes snow{
+0%{transform:translateY(-10px)}
+100%{transform:translateY(110vh)}
+}
+
+/* title */
+
+.title{
+text-align:center;
+font-size:42px;
+margin-top:40px;
+text-shadow:0 0 20px white;
+}
+
+/* subtitle */
+
+.subtitle{
+text-align:center;
+margin-top:10px;
+font-size:20px;
+color:#e8f9ff;
+}
+
+/* grid */
+
+.grid{
+width:90%;
+max-width:900px;
+margin:60px auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* glass card */
+
+.card{
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(25px);
+border-radius:30px;
+padding:50px;
+text-align:center;
+font-size:22px;
+cursor:pointer;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.6);
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* glow */
+
+.card:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:
+0 0 20px white,
+0 0 40px #aeeaff,
+0 0 70px #d8f6ff;
+}
+
+/* snowman */
+
+.snowman{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+font-size:120px;
+animation:bounce 3s ease-in-out infinite;
+}
+
+/* animation */
+
+@keyframes bounce{
+
+0%{transform:translateX(-50%) translateY(0)}
+50%{transform:translateX(-50%) translateY(-15px)}
+100%{transform:translateX(-50%) translateY(0)}
+
+}
+
+/* heart popup */
+
+.heart{
+position:fixed;
+color:#ff6fa5;
+font-size:24px;
+animation:heartUp 3s linear forwards;
+}
+
+@keyframes heartUp{
+0%{opacity:1; transform:translateY(0)}
+100%{opacity:0; transform:translateY(-200px)}
+}
+
+/* back button */
+
+.back{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:white;
+cursor:pointer;
+font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="back" onclick="history.back()">⬅ กลับ</button>
+
+<div class="snow" id="snow"></div>
+
+<div class="title">❄️ Snowman Love ❄️</div>
+
+<div class="subtitle">เพื่อจะหายเหนื่อยบ้างง 💙</div>
+
+<div class="grid">
+
+<div class="card" onclick="location.href='message.html'">💌 ข้อความถึงเธอ</div>
+
+<div class="card" onclick="location.href='memory.html'">📸 Cinnamon Roll</div>
+
+<div class="card" onclick="location.href='song.html'">🎵 เพลงของเรา</div>
+
+<div class="card" onclick="location.href='surprise.html'">🎁 เซอร์ไพรส์</div>
+
+</div>
+
+<div class="snowman">⛄</div>
+
+<script>
+
+/* snow */
+
+let snow=document.getElementById("snow");
+
+for(let i=0;i<150;i++){
+
+let s=document.createElement("span");
+
+s.innerHTML="❄";
+
+s.style.left=Math.random()*100+"vw";
+s.style.fontSize=(10+Math.random()*25)+"px";
+s.style.animationDuration=(6+Math.random()*10)+"s";
+
+snow.appendChild(s);
+
+}
+
+/* stars */
+
+for(let i=0;i<100;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*60+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* hearts */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="💙";
+
+heart.style.left=(50+Math.random()*10-5)+"%";
+heart.style.bottom="120px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),3000);
+
+},2000);
+
+</script>
+
+</body>
+</html>
+
